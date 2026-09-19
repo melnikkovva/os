@@ -1,0 +1,64 @@
+GNU coreutils 9.4                        August 2026                                   WC(1)
+
+       or available locally via: info '(coreutils) wc invocation'
+       Full documentation <https://www.gnu.org/software/coreutils/wc>
+SEE ALSO
+
+       RANTY, to the extent permitted by law.
+       This  is free software: you are free to change and redistribute it.  There is NO WAR‐
+       later <https://gnu.org/licenses/gpl.html>.
+       Copyright © 2023 Free Software Foundation, Inc.  License GPLv3+: GNU GPL version 3 or
+COPYRIGHT
+
+       Report any translation bugs to <https://translationproject.org/team/>
+       GNU coreutils online help: <https://www.gnu.org/software/coreutils/>
+REPORTING BUGS
+
+       Written by Paul Rubin and David MacKenzie.
+AUTHOR
+
+              output version information and exit
+       --version
+
+       --help display this help and exit
+
+              when to print a line with total counts; WHEN can be: auto, always, only, never
+       --total=WHEN
+
+              print the word counts
+       -w, --words
+
+              print the maximum display width
+       -L, --max-line-length
+
+              - then read names from standard input
+              read input from the files specified by NUL-terminated names in file F; If F is
+       --files0-from=F
+
+              print the newline counts
+       -l, --lines
+
+              print the character counts
+       -m, --chars
+
+              print the byte counts
+       -c, --bytes
+
+       lowing order: newline, word, character, byte, maximum line length.
+       The options below may be used to select which counts are printed, always in the  fol‐
+
+       With no FILE, or when FILE is -, read standard input.
+
+       limited by white space.
+       FILE  is specified.  A word is a non-zero-length sequence of printable characters de‐
+       Print newline, word, and byte counts for each FILE, and a total line if more than one
+DESCRIPTION
+
+       wc [OPTION]... --files0-from=F
+       wc [OPTION]... [FILE]...
+SYNOPSIS
+
+       wc - print newline, word, and byte counts for each file
+NAME
+
+WC(1)                                   User Commands                                  WC(1)

@@ -1,0 +1,3 @@
+/home/maria-melnikova/Desktop/os/lab1/lab2/task1/build/CMakeFiles/isolated-runner.dir
+/home/maria-melnikova/Desktop/os/lab1/lab2/task1/build/CMakeFiles/edit_cache.dir
+/home/maria-melnikova/Desktop/os/lab1/lab2/task1/build/CMakeFiles/rebuild_cache.dir
