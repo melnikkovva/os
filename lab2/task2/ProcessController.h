@@ -5,7 +5,7 @@ class ProcessController
 {
 public:
     explicit ProcessController(pid_t workerPid);
-    void RunInteractiveLoop();
+    void Run();
 
 private:
     pid_t m_workerPid;

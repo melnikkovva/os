@@ -9,14 +9,14 @@
 
 ProcessController::ProcessController(pid_t workerPid) : m_workerPid(workerPid) {}
 
-void ProcessController::RunInteractiveLoop() 
+void ProcessController::Run() 
 {
     std::cout << "Worker started with PID " << m_workerPid << "\n" << std::endl;
 
     std::string userCommand;
     while (true) 
     {
-        std::cout << "> " << std::flush;
+        std::cout << "> ";
         if (!std::getline(std::cin, userCommand)) break;
         if (userCommand.empty()) continue;
 

@@ -1,0 +1,1 @@
+/usr/bin/c++ "CMakeFiles/mini-shell.dir/main.cpp.o" -o mini-shell 

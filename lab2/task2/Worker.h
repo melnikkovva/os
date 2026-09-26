@@ -11,7 +11,7 @@ public:
 private:
     static void HandleSigUsr1(int);
     static void HandleSigTerm(int);
-
+    void RegisterSignal(int signalNumber, void (*signalHandler)(int));
     void SetupSignalHandlers();
     void PrintStatusIfRequested(std::size_t iterations) const;
 

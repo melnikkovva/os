@@ -21,6 +21,6 @@ int main()
     else 
     {
         ProcessController mainController(childPid);
-        mainController.RunInteractiveLoop();
+        mainController.Run();
     }
 }

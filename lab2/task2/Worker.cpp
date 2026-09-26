@@ -18,19 +18,23 @@ void Worker::HandleSigTerm(int)
     m_stopRequested = 1; 
 }
 
+void Worker::RegisterSignal(int signalNumber, void (*signalHandler)(int))
+{
+    struct sigaction signalAction{};
+    signalAction.sa_handler = signalHandler;
+    sigemptyset(&signalAction.sa_mask);
+    signalAction.sa_flags = SA_RESTART;
+
+    if (sigaction(signalNumber, &signalAction, nullptr) < 0)
+    {
+        throw std::system_error(errno, std::generic_category(), "Failed to set signal handler");
+    }
+}
+
 void Worker::SetupSignalHandlers()
 {
-    struct sigaction sa{};
-    sa.sa_handler = Worker::HandleSigUsr1;
-    sigemptyset(&sa.sa_mask);
-    sa.sa_flags = 0;
-    sigaction(SIGUSR1, &sa, nullptr);
-
-    struct sigaction sa2{};
-    sa2.sa_handler = Worker::HandleSigTerm;
-    sigemptyset(&sa2.sa_mask);
-    sa2.sa_flags = 0;
-    sigaction(SIGTERM, &sa2, nullptr);
+    RegisterSignal(SIGUSR1, Worker::HandleSigUsr1);
+    RegisterSignal(SIGTERM, Worker::HandleSigTerm);
 }
 
 void Worker::PrintStatusIfRequested(std::size_t iterations) const
