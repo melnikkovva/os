@@ -44,14 +44,14 @@ void Worker::PrintStatusIfRequested(std::size_t iterations) const
     std::cout << "Worker " << getpid() << ": iterations=" << iterations << std::endl;
 }
 
-void Worker::Run()
+void Worker::Run() // выяснить что будет при создании двух экземпляров воркер
 {
     SetupSignalHandlers();
 
     pid_t myPid = getpid();
     std::size_t iterations = 0;
 
-    while (!m_stopRequested) 
+    while (!m_stopRequested) // оптимизировать
     {
         timespec req{1, 0};
         timespec rem{};

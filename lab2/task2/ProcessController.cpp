@@ -23,6 +23,8 @@ void ProcessController::Run()
         if (userCommand == "status") 
         {
             SendSignal(SIGUSR1);
+            SendSignal(SIGUSR1);
+            SendSignal(SIGUSR1);
         } 
         else if (userCommand == "pause") 
         {

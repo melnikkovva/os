@@ -11,7 +11,7 @@ int main()
 
     if (childPid < 0) 
     {
-        throw std::runtime_error("fork failed");
+        throw std::runtime_error("fork failed");// обернуть в трай кетч
     }
     else if (childPid == 0) 
     {
