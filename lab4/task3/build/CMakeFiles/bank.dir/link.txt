@@ -1,0 +1,1 @@
+/usr/bin/c++ CMakeFiles/bank.dir/main.cpp.o -o bank 

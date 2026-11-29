@@ -228,10 +228,6 @@ private:
                 {
                     std::cerr << "error: " << e.what() << '\n';
                 }
-                catch (...)
-                {
-                    std::cerr << "error: unknown error while indexing " << path << std::endl;
-                }
 
                 {
                     std::lock_guard<std::mutex> lock(m_taskMutex);
@@ -288,15 +284,7 @@ private:
             std::cout << "error: expected remove_dir PATH\n";
             return;
         }
-        for (const auto& entry : fs::recursive_directory_iterator(path))
-        {
-            if (!entry.is_regular_file())
-            {
-                continue;
-            }
-
-            m_documents.RemoveDirectory(path);
-        }
+        m_documents.RemoveDirectory(path, true);
         std::cout << "Directory removed from index\n";
     }
 

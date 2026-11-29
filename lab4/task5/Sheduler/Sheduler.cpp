@@ -18,6 +18,35 @@ void Sheduler::Spawn(std::function<void()> f)
     m_threads.push_back(std::move(tContext));
 }
 
+FiberId Sheduler::CurrentFiber() const 
+{
+    if (!currentThread) 
+    {
+        throw std::runtime_error("CurrentFiber called outside of a fiber context");
+    }
+    return currentThread->id;
+}
+
+void Sheduler::BlockCurrent() 
+{
+    if (!currentThread) return;
+    currentThread->state = ThreadState::BLOCKED;
+    currentThread->schedFiber = std::move(currentThread->schedFiber).resume();
+}
+
+void Sheduler::Wake(FiberId id) 
+{
+    for (auto& t : m_threads) 
+    {
+        if (t->id == id && t->state == ThreadState::BLOCKED) 
+        {
+            t->state = ThreadState::READY;
+            return;
+        }
+    }
+}
+
+
 void Sheduler::Run()
 {
     while (true)
@@ -29,11 +58,12 @@ void Sheduler::Run()
             break;
         }
 
-        for (size_t checked = 0; checked < totalThreads; ++checked)
+        for (size_t checked = 0; checked < totalThreads; ++checked) 
         {
             auto& t = m_threads[nextIndex % totalThreads];
             nextIndex = (nextIndex + 1) % totalThreads;
-            if (t->state != ThreadState::FINISHED)
+            
+            if (t->state == ThreadState::READY) 
             {
                 activeThread = t.get();
                 break;
@@ -49,11 +79,6 @@ void Sheduler::Run()
         currentThread = activeThread;
 
         activeThread->fiber = std::move(activeThread->fiber).resume();
-
-        if (activeThread->state == ThreadState::RUNNING)
-        {
-            activeThread->state = ThreadState::READY;
-        }
         currentThread = nullptr;
     }
 }

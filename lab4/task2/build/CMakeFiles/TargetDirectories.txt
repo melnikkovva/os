@@ -1,0 +1,4 @@
+/home/maria-melnikova/Desktop/os/lab1/lab4/task2/build/CMakeFiles/threadpool_tests.dir
+/home/maria-melnikova/Desktop/os/lab1/lab4/task2/build/CMakeFiles/test.dir
+/home/maria-melnikova/Desktop/os/lab1/lab4/task2/build/CMakeFiles/edit_cache.dir
+/home/maria-melnikova/Desktop/os/lab1/lab4/task2/build/CMakeFiles/rebuild_cache.dir

@@ -1,11 +1,13 @@
 #pragma once
 #include <boost/context/fiber.hpp>
 
-enum class ThreadState { READY, RUNNING, FINISHED };
+enum class ThreadState { READY, RUNNING, FINISHED, BLOCKED };
+
+using FiberId = unsigned int;
 
 struct ThreadContext
 {
-    size_t id;
+    FiberId id;
     ThreadState state = ThreadState::READY;
     boost::context::fiber fiber;  
     boost::context::fiber schedFiber; 
@@ -17,6 +19,10 @@ inline void Yield()
 {
     if (!currentThread) return;
 
-    ThreadContext* self = currentThread;
-    self->schedFiber = std::move(self->schedFiber).resume();
+    if (currentThread->state == ThreadState::RUNNING) 
+    {
+        currentThread->state = ThreadState::READY;
+    }
+    
+    currentThread->schedFiber = std::move(currentThread->schedFiber).resume();
 }

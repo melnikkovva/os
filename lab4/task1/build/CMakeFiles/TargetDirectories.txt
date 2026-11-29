@@ -1,0 +1,5 @@
+/home/maria-melnikova/Desktop/os/lab1/lab4/task1/build/CMakeFiles/docsearch.dir
+/home/maria-melnikova/Desktop/os/lab1/lab4/task1/build/CMakeFiles/docsearch_tests.dir
+/home/maria-melnikova/Desktop/os/lab1/lab4/task1/build/CMakeFiles/test.dir
+/home/maria-melnikova/Desktop/os/lab1/lab4/task1/build/CMakeFiles/edit_cache.dir
+/home/maria-melnikova/Desktop/os/lab1/lab4/task1/build/CMakeFiles/rebuild_cache.dir

@@ -190,7 +190,7 @@ private:
         return doc;
     }
 
-    static bool IsInDirectory(const fs::path& file, const fs::path& dir, bool recursive)
+    bool IsInDirectory(const fs::path& file, const fs::path& dir, bool recursive)
     {
         fs::path parent = file.parent_path();
         if (!recursive)
@@ -229,5 +229,5 @@ private:
     std::unordered_map<DocumentId, Document> m_documents;
     std::unordered_map<std::string, std::unordered_map<DocumentId, std::size_t>> m_index;
     DocumentId m_nextId = 1;
-    mutable std::shared_mutex m_mutex;
+    std::shared_mutex m_mutex;
 };

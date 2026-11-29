@@ -1,0 +1,1 @@
+/usr/bin/c++ CMakeFiles/docsearch_tests.dir/Test.cpp.o -o docsearch_tests  /usr/lib/libCatch2Main.a /usr/lib/libCatch2.a 

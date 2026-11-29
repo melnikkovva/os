@@ -1,0 +1,1 @@
+/usr/bin/c++ CMakeFiles/docsearch.dir/main.cpp.o -o docsearch 
