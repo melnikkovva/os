@@ -80,6 +80,14 @@ public:
                 {
                     FindBatch(args);
                 }
+                else if (command == "add_dir_recursive")
+                {
+                    AddDirectoryRecursive(args);
+                }
+                else if (command == "remove_dir_recursive")
+                {
+                    RemoveDirectoryRecursive(args);
+                }
                 else
                 {
                     std::cout << "error: unknown command: " << command << '\n';
@@ -153,6 +161,44 @@ private:
         std::cout << "Indexing started\n";
     }
 
+    void AddDirectoryRecursive(const std::string& path)
+    {
+        if (path.empty())
+        {
+            std::cout << "error: expected add_dir PATH\n";
+            return;
+        }
+
+        fs::path directory = fs::absolute(path).lexically_normal();
+        if (!directory.has_filename())
+        {
+            directory = directory.parent_path();
+        }
+
+        if (!fs::exists(directory))
+        {
+            std::cout << "error: path not found: " << directory.string() << '\n';
+            return;
+        }
+        if (!fs::is_directory(directory))
+        {
+            std::cout << "error: not a directory: " << directory.string() << '\n';
+            return;
+        }
+
+        for (const auto& entry : fs::recursive_directory_iterator(directory))
+        {
+            if (!entry.is_regular_file())
+            {
+                continue;
+            }
+
+            SubmitIndexingTask(entry.path());
+        }
+
+        std::cout << "Indexing started\n";
+    }
+
     void WaitForIndexing()
     {
         std::unique_lock<std::mutex> lock(m_taskMutex);
@@ -184,7 +230,7 @@ private:
                 }
                 catch (...)
                 {
-                    std::cerr << "error: unknown error while indexing " << path << '\n';
+                    std::cerr << "error: unknown error while indexing " << path << std::endl;
                 }
 
                 {
@@ -232,6 +278,25 @@ private:
             return;
         }
         m_documents.RemoveDirectory(path);
+        std::cout << "Directory removed from index\n";
+    }
+
+    void RemoveDirectoryRecursive(const std::string& path)
+    {
+        if (path.empty())
+        {
+            std::cout << "error: expected remove_dir PATH\n";
+            return;
+        }
+        for (const auto& entry : fs::recursive_directory_iterator(path))
+        {
+            if (!entry.is_regular_file())
+            {
+                continue;
+            }
+
+            m_documents.RemoveDirectory(path);
+        }
         std::cout << "Directory removed from index\n";
     }
 

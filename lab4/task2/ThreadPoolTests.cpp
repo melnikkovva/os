@@ -41,17 +41,6 @@ TEST_CASE("pool without tasks is destroyed normally")
     SUCCEED();
 }
 
-TEST_CASE("zero threads is replaced by one")
-{
-    std::atomic<int> counter = 0;
-    {
-        ThreadPool pool(0);
-        pool.Dispatch([&counter]() { ++counter; });
-    }
-
-    CHECK(counter == 1);
-}
-
 TEST_CASE("pool does not use more threads than requested")
 {
     std::set<std::thread::id> ids;

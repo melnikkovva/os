@@ -26,7 +26,7 @@ struct Account
 
 void Transfer(std::vector<Account>& accounts, std::size_t from, std::size_t to, Money amount)
 {
-    std::scoped_lock lock(accounts[from].mutex, accounts[to].mutex);
+    std::scoped_lock lock(accounts[from].mutex, accounts[to].mutex); //что будет если лок вызовет когда другой уже лок
 
     if (accounts[from].balance >= amount)
     {

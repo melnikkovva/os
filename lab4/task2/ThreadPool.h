@@ -37,7 +37,7 @@ public:
             });
             m_stop = true;
         }
-        m_taskCv.notify_all();
+        m_doneCv.notify_all();
 
         for (std::thread& thread : m_threads)
         {
@@ -55,7 +55,7 @@ public:
             }
             m_tasks.push(std::move(task));
         }
-        m_taskCv.notify_one();
+        m_doneCv.notify_one();
     }
 
 private:
@@ -67,7 +67,7 @@ private:
 
             {
                 std::unique_lock<std::mutex> lock(m_mutex);
-                m_taskCv.wait(lock, [this]()
+                m_doneCv.wait(lock, [this]()
                 {
                     return m_stop || !m_tasks.empty();
                 });
@@ -86,8 +86,9 @@ private:
             {
                 task();
             }
-            catch (...)
+            catch (std::exception e)
             {
+                throw e.what();
             }
 
             {
@@ -104,7 +105,6 @@ private:
     std::vector<std::thread> m_threads;
     std::queue<Task> m_tasks;
     std::mutex m_mutex;
-    std::condition_variable m_taskCv; 
     std::condition_variable m_doneCv;
     unsigned m_runningTasks = 0;
     bool m_stop = false;
