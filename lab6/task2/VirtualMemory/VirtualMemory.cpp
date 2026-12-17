@@ -112,48 +112,82 @@ bool VirtualMemory::TryTranslate(uint32_t address, uint32_t size, Access access,
     physicalAddress = static_cast<uint32_t>(dataAddress);
     return true;
 }
+
+void VirtualMemory::OnSuccess(uint32_t address, Access access)
+{
+    if (m_inHandler)
+    {
+        return;  
+    }
+    m_clock++;
+    m_refs.push_back({ address >> 12, access, m_clock });
+
+    if (m_tickInterval != 0 && m_clock % m_tickInterval == 0)
+    {
+        m_inHandler = true;
+        m_handler.OnTimerTick(*this);
+        m_inHandler = false;
+    }
+}
  
 uint32_t VirtualMemory::Translate(uint32_t address, uint32_t size, Access access,
-                                  Privilege privilege, bool execute) const
+                                  Privilege privilege, bool execute)
 {
     uint32_t physicalAddress = 0;
     PageFaultReason reason = PageFaultReason::NotPresent;
- 
+
     if (TryTranslate(address, size, access, privilege, execute, physicalAddress, reason))
     {
+        OnSuccess(address, access);
         return physicalAddress;
     }
- 
-    uint32_t virtualPageNumber = address >> 12;
-    bool handled = m_handler.OnPageFault(const_cast<VirtualMemory&>(*this), virtualPageNumber, access, reason);
- 
+
+    if (m_inHandler)
+    {
+        throw std::runtime_error("double fault: page fault inside the page fault handler");
+    }
+
+    bool handled = false;
+    m_inHandler = true;
+    try
+    {
+        handled = m_handler.OnPageFault(*this, address >> 12, access, reason);
+    }
+    catch (...)
+    {
+        m_inHandler = false;
+        throw;
+    }
+    m_inHandler = false;
+
     if (handled && TryTranslate(address, size, access, privilege, execute, physicalAddress, reason))
     {
+        OnSuccess(address, access);
         return physicalAddress;
     }
- 
+
     throw std::runtime_error("page fault: access failed");
 }
  
-uint8_t VirtualMemory::Read8(uint32_t address, Privilege privilege, bool execute) const
+uint8_t VirtualMemory::Read8(uint32_t address, Privilege privilege, bool execute)
 {
     uint32_t physicalAddress = Translate(address, 1, Access::Read, privilege, execute);
     return m_physicmem.Read8(physicalAddress);
 }
  
-uint16_t VirtualMemory::Read16(uint32_t address, Privilege privilege, bool execute) const
+uint16_t VirtualMemory::Read16(uint32_t address, Privilege privilege, bool execute)
 {
     uint32_t physicalAddress = Translate(address, 2, Access::Read, privilege, execute);
     return m_physicmem.Read16(physicalAddress);
 }
  
-uint32_t VirtualMemory::Read32(uint32_t address, Privilege privilege, bool execute) const
+uint32_t VirtualMemory::Read32(uint32_t address, Privilege privilege, bool execute)
 {
     uint32_t physicalAddress = Translate(address, 4, Access::Read, privilege, execute);
     return m_physicmem.Read32(physicalAddress);
 }
  
-uint64_t VirtualMemory::Read64(uint32_t address, Privilege privilege, bool execute) const
+uint64_t VirtualMemory::Read64(uint32_t address, Privilege privilege, bool execute)
 {
     uint32_t physicalAddress = Translate(address, 8, Access::Read, privilege, execute);
     return m_physicmem.Read64(physicalAddress);

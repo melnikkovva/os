@@ -15,12 +15,17 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(Catch2)
 
 add_executable(task2_tests
+    MyOS/MyOS.cpp
     PhysicalMemory/PhysicalMemory.cpp
+    VirtualMemory/SwapManager.cpp
     VirtualMemory/VirtualMemory.cpp
+    VirtualMemory/VMContext.cpp
+    TestOS.cpp
     Tests.cpp
 )
 
 target_include_directories(task2_tests PRIVATE
+    MyOS
     PhysicalMemory
     VirtualMemory
     . 

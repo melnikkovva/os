@@ -3,6 +3,8 @@
 #include "../Types.h"
 #include "OSHandler.h"
 
+class OSHandler;
+
 class VirtualMemory
 {
 public:
@@ -11,10 +13,10 @@ public:
     void SetPageTableAddress(uint32_t physicalAddress);
     [[nodiscard]] uint32_t GetPageTableAddress() const noexcept;
 
-    [[nodiscard]] uint8_t Read8(uint32_t address, Privilege privilege, bool execute = false) const;
-    [[nodiscard]] uint16_t Read16(uint32_t address, Privilege privilege, bool execute = false) const;
-    [[nodiscard]] uint32_t Read32(uint32_t address, Privilege privilege, bool execute = false) const;
-    [[nodiscard]] uint64_t Read64(uint32_t address, Privilege privilege, bool execute = false) const;
+    [[nodiscard]] uint8_t Read8(uint32_t address, Privilege privilege, bool execute = false);
+    [[nodiscard]] uint16_t Read16(uint32_t address, Privilege privilege, bool execute = false);
+    [[nodiscard]] uint32_t Read32(uint32_t address, Privilege privilege, bool execute = false);
+    [[nodiscard]] uint64_t Read64(uint32_t address, Privilege privilege, bool execute = false);
 
     void Write8(uint32_t address, uint8_t value, Privilege privilege);
     void Write16(uint32_t address, uint16_t value, Privilege privilege);
@@ -30,7 +32,7 @@ private:
     bool TryTranslate(uint32_t address, uint32_t size, Access access, Privilege privilege,
                       bool execute, uint32_t& physicalAddress, PageFaultReason& reason) const;
     uint32_t Translate(uint32_t address, uint32_t size, Access access,
-                       Privilege privilege, bool execute) const;
+                       Privilege privilege, bool execute);
     bool CheckEntry(PTE entry, Access access, Privilege privilege, bool execute,
                     PageFaultReason& reason) const;
     void UpdateBits(uint32_t entryAddress, PTE entry, Access access) const;
